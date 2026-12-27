@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWARALAYA — Indian Music Trend & Mood Analysis</title>
+  <meta name="description" content="Every Language. Every Mood. One Musical Universe. Discover Indian music across Hindi, Tamil, Telugu, and Malayalam powered by Spotify audio features and cosine similarity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <!-- Global Interactive Mouse Radial Light -->
+  <div id="mouse-glow" class="mouse-glow" aria-hidden="true"></div>
+
+  <!-- Top Floating Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-lockup">
+        <span class="brand-orb" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="orbGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C084FC" />
+                <stop offset="50%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#FF6B5B" />
+              </linearGradient>
+            </defs>
+            <circle cx="18" cy="18" r="16" fill="url(#orbGrad)" />
+            <path d="M12 22V14M16 25V11M20 23V13M24 20V16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">SWARALAYA</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#moods">Moods</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#recommend" class="nav-cta">Recommend</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- A. LANDING / HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-orbs" aria-hidden="true">
+        <div class="bg-orb orb-violet"></div>
+        <div class="bg-orb orb-coral"></div>
+        <div class="bg-orb orb-lavender"></div>
+        <div class="bg-grid-mesh"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Indian Music Trend &amp; Mood Intelligence</span>
+          </div>
+          <h1 class="hero-brand-title">SWARALAYA</h1>
+          <h2 class="hero-headline">
+            Every Language. Every Mood. <span class="gradient-text">One Musical Universe.</span>
+          </h2>
+          <p class="hero-description">
+            Explore 18,952+ Indian Spotify tracks across Hindi, Tamil, Telugu, and Malayalam.
+            Decode sonic DNA—energy, valence, danceability, and acousticness—and uncover
+            your next obsession through our cosine-similarity recommendation engine.
+          </p>
+          <div class="hero-actions">
+            <a href="#languages" class="btn btn-primary">
+              <span>Explore Music</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#discover" class="btn btn-glass">
+              <span>Discover Songs</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta-strip" id="hero-meta-strip">
+            <div class="meta-chip"><strong id="hero-stat-songs">—</strong><span>Tracks</span></div>
+            <div class="meta-chip"><strong id="hero-stat-artists">—</strong><span>Artists</span></div>
+            <div class="meta-chip"><strong id="hero-stat-langs">4</strong><span>Languages</span></div>
+            <div class="meta-chip"><strong id="hero-stat-moods">3</strong><span>Core Moods</span></div>
+          </div>
+        </div>
+
+        <!-- 3D-Inspired Interactive Visual Stage -->
+        <div class="hero-stage" aria-hidden="true">
+          <div class="vinyl-3d-wrap" id="vinyl-3d-wrap">
+            <div class="halo-ring halo-outer"></div>
+            <div class="halo-ring halo-inner"></div>
+            <div class="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-sheen"></div>
+              <div class="vinyl-core">
+                <div class="core-wave">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="core-label">9D AUDIO</span>
+              </div>
+            </div>
+
+            <!-- Floating Decorative 3D Cards -->
+            <div class="float-badge badge-top-left">
+              <span class="badge-dot coral"></span>
+              <div>
+                <small>Cosine KNN</small>
+                <strong>Similarity Engine</strong>
+              </div>
+            </div>
+            <div class="float-badge badge-bottom-right">
+              <span class="badge-dot violet"></span>
+              <div>
+                <small>Valence &amp; Energy</small>
+                <strong>Mood Spectrum</strong>
+              </div>
+            </div>
+            <div class="float-badge badge-mid-right">
+              <span class="badge-dot orange"></span>
+              <div>
+                <small>4 Languages</small>
+                <strong>Tamil • Hindi • Telugu • Malayalam</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <a href="#overview" aria-label="Scroll to overview">
+          <span class="scroll-line"></span>
+          <span>Scroll to explore</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- B. OVERVIEW -->
+    <section id="overview" class="section overview-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Live Dataset Telemetry</span>
+          <h2 class="section-title">The Pulse of Indian Music</h2>
+          <p class="section-subtitle">
+            Real-time metrics computed directly from <code>final_dataset.csv</code>—no synthetic numbers, no mockups.
+          </p>
+        </div>
+
+        <!-- Asymmetrical Stat Bento -->
+        <div class="overview-bento" id="overview-stats">
+          <article class="stat-pod pod-featured">
+            <div class="pod-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="pod-content">
+              <span class="pod-label">Total Songs Analyzed</span>
+              <strong class="pod-value" id="stat-total-songs">—</strong>
+              <p class="pod-note">Deduplicated Spotify tracks with 9 normalized audio descriptors</p>
+            </div>
+          </article>
+
+          <article class="stat-pod pod-violet">
+            <div class="pod-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <div class="pod-content">
+              <span class="pod-label">Unique Artists</span>
+              <strong class="pod-value" id="stat-total-artists">—</strong>
+              <p class="pod-note">Playback legends, indie composers &amp; film maestros</p>
+            </div>
+          </article>
+
+          <article class="stat-pod pod-coral">
+            <div class="pod-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="pod-content">
+              <span class="pod-label">Available Languages</span>
+              <strong class="pod-value" id="stat-total-languages">—</strong>
+              <p class="pod-note" id="stat-languages-list">Hindi, Tamil, Telugu, Malayalam</p>
+            </div>
+          </article>
+
+          <article class="stat-pod pod-orange">
+            <div class="pod-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M8 8v8"/><path d="M16 6v12"/><path d="M4 11v2"/><path d="M20 9v6"/></svg>
+            </div>
+            <div class="pod-content">
+              <span class="pod-label">Mood Categories</span>
+              <strong class="pod-value" id="stat-total-moods">—</strong>
+              <p class="pod-note" id="stat-moods-list">3 Core Moods • 4 Energy-Valence Quadrants</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Most Popular Songs Showcase -->
+        <div class="popular-showcase">
+          <div class="subsection-head">
+            <div>
+              <h3>Most Popular Tracks</h3>
+              <p>Highest Spotify popularity scores across the SWARALAYA catalog</p>
+            </div>
+            <div class="pill-filter-group" id="popular-lang-pills">
+              <button class="pill-btn active" data-lang="All">All</button>
+              <button class="pill-btn" data-lang="Hindi">Hindi</button>
+              <button class="pill-btn" data-lang="Tamil">Tamil</button>
+              <button class="pill-btn" data-lang="Telugu">Telugu</button>
+              <button class="pill-btn" data-lang="Malayalam">Malayalam</button>
+            </div>
+          </div>
+          <div class="popular-grid" id="popular-songs-grid">
+            <div class="skeleton-loader">Loading top tracks from dataset...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. LANGUAGE EXPLORER -->
+    <section id="languages" class="section language-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Regional Soundscapes</span>
+          <h2 class="section-title">Language Explorer</h2>
+          <p class="section-subtitle">
+            Select a linguistic tradition to inspect its catalog volume, sonic character, and top tracks.
+          </p>
+        </div>
+
+        <div class="language-selector-grid" id="language-selector-grid">
+          <!-- Populated dynamically from /api/languages -->
+        </div>
+
+        <div class="explorer-results-panel" id="language-results-panel">
+          <div class="results-bar">
+            <div>
+              <h3 id="language-results-title">Tamil Collection</h3>
+              <p id="language-results-meta">Showing top songs sorted by popularity</p>
+            </div>
+            <div class="results-controls">
+              <select id="language-sort-select" class="styled-select" aria-label="Sort language songs">
+                <option value="popularity">Sort: Popularity</option>
+                <option value="valence">Sort: Valence (Positivity)</option>
+                <option value="energy">Sort: Energy</option>
+                <option value="danceability">Sort: Danceability</option>
+              </select>
+            </div>
+          </div>
+          <div class="songs-showcase-grid" id="language-songs-grid"></div>
+          <div class="load-more-wrap">
+            <button id="language-load-more" class="btn btn-outline" hidden>Load More Tracks</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. MOOD EXPLORER -->
+    <section id="moods" class="section mood-section">
+      <div class="mood-bg-aura" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header light-header">
+          <span class="section-tag tag-glow">Valence &amp; Energy Quadrants</span>
+          <h2 class="section-title">Mood Explorer</h2>
+          <p class="section-subtitle">
+            Every track is mapped into emotional auras using Spotify valence and energy. Tap an aura to tune the feed.
+          </p>
+        </div>
+
+        <!-- Mode Toggle: Core Moods vs Energy-Valence Categories -->
+        <div class="mood-type-switch">
+          <button class="switch-tab active" data-mood-type="mood">Core Moods (Happy / Neutral / Sad)</button>
+          <button class="switch-tab" data-mood-type="mood_category">Energy Quadrants (4 Categories)</button>
+        </div>
+
+        <div class="mood-orbs-grid" id="mood-orbs-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="mood-results-panel" id="mood-results-panel">
+          <div class="results-bar light-bar">
+            <div>
+              <h3 id="mood-results-title">Happy Frequency</h3>
+              <p id="mood-results-meta">Curated tracks matching this emotional signature</p>
+            </div>
+            <div class="results-controls">
+              <select id="mood-lang-filter" class="styled-select dark-select" aria-label="Filter mood by language">
+                <option value="">All Languages</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+              </select>
+            </div>
+          </div>
+          <div class="songs-showcase-grid" id="mood-songs-grid"></div>
+          <div class="load-more-wrap">
+            <button id="mood-load-more" class="btn btn-glass" hidden>Load More Mood Tracks</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MUSIC ANALYTICS -->
+    <section id="analytics" class="section analytics-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Exploratory Data Analysis</span>
+          <h2 class="section-title">Music Analytics</h2>
+          <p class="section-subtitle">
+            Interactive charts generated from live aggregations across all 18,952 tracks in the dataset.
+          </p>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="chart-panel panel-wide">
+            <div class="chart-head">
+              <h3>Audio Feature Profile by Language</h3>
+              <span>Mean Energy, Danceability, Acousticness &amp; Valence</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-audio-features"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-panel">
+            <div class="chart-head">
+              <h3>Language Distribution</h3>
+              <span>Track share across 4 languages</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-languages"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-panel">
+            <div class="chart-head">
+              <h3>Mood Distribution</h3>
+              <span>Happy, Neutral &amp; Sad proportions</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-moods"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-panel">
+            <div class="chart-head">
+              <h3>Average Popularity by Language</h3>
+              <span>Mean Spotify popularity score (0–100)</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-avg-popularity"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-panel">
+            <div class="chart-head">
+              <h3>Popularity Distribution</h3>
+              <span>Track frequency across score buckets</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-pop-hist"></canvas>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. SONG DISCOVERY & SEARCH -->
+    <section id="discover" class="section discover-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Instant Catalog Lookup</span>
+          <h2 class="section-title">Song Discovery &amp; Search</h2>
+          <p class="section-subtitle">
+            Search case-insensitively by song title or artist name, filter by language, and jump straight into recommendations.
+          </p>
+        </div>
+
+        <form class="search-studio" id="search-form" role="search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="search-query"
+              placeholder="Search song title or artist (e.g., Anirudh, Kesariya, Arijit Singh, Leo)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </div>
+          <div class="search-filters-row">
+            <div class="pill-filter-group" id="search-mode-pills">
+              <button type="button" class="pill-btn active" data-search-by="all">Title &amp; Artist</button>
+              <button type="button" class="pill-btn" data-search-by="title">Title Only</button>
+              <button type="button" class="pill-btn" data-search-by="artist">Artist Only</button>
+            </div>
+            <select id="search-lang-filter" class="styled-select" aria-label="Filter search by language">
+              <option value="">All Languages</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="search-status-bar" id="search-status-bar">
+          <span id="search-count-label">Showing featured tracks — type to search all 18,952 songs</span>
+        </div>
+
+        <div class="songs-showcase-grid" id="search-results-grid"></div>
+      </div>
+    </section>
+
+    <!-- G. RECOMMENDATION ENGINE -->
+    <section id="recommend" class="section recommend-section">
+      <div class="recommend-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header light-header">
+          <span class="section-tag tag-glow">SWARALAYA_Recommendation_Model.pkl</span>
+          <h2 class="section-title">Cosine Similarity Recommendation Engine</h2>
+          <p class="section-subtitle">
+            Powered by the pre-trained 9-feature <code>StandardScaler</code> + brute-force cosine <code>NearestNeighbors</code> model.
+            Duplicate song titles are distinguished by artist and track ID.
+          </p>
+        </div>
+
+        <div class="recommender-workbench">
+          <!-- Controls Column -->
+          <div class="workbench-controls">
+            <div class="control-block">
+              <label for="rec-song-input">1. Select Seed Track (distinguished by artist)</label>
+              <div class="autocomplete-wrap">
+                <input
+                  type="text"
+                  id="rec-song-input"
+                  placeholder="Type a song name (e.g., Leo Das Entry, Tum Hi Ho, Rowdy Baby)..."
+                  autocomplete="off"
+                />
+                <div class="autocomplete-dropdown" id="rec-autocomplete-list" hidden></div>
+              </div>
+              <input type="hidden" id="rec-selected-track-id" />
+            </div>
+
+            <div class="control-block">
+              <label>2. Recommendation Mode</label>
+              <div class="mode-cards-grid" id="rec-mode-group">
+                <button type="button" class="mode-btn active" data-mode="similar">
+                  <strong>Similar Songs</strong>
+                  <span>Pure 9D audio similarity</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="language">
+                  <strong>Language-Based</strong>
+                  <span>Cross-match in target language</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="mood">
+                  <strong>Mood-Based</strong>
+                  <span>Match emotional frequency</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="combined">
+                  <strong>Language + Mood</strong>
+                  <span>Precision dual-filtered match</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-row-2">
+              <div class="control-block" id="rec-lang-wrap">
+                <label for="rec-language-select">Target Language</label>
+                <select id="rec-language-select" class="styled-select dark-select" disabled>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Malayalam">Malayalam</option>
+                </select>
+              </div>
+
+              <div class="control-block" id="rec-mood-wrap">
+                <label for="rec-mood-select">Target Mood</label>
+                <select id="rec-mood-select" class="styled-select dark-select" disabled>
+                  <option value="Happy">Happy</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Sad">Sad</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-actions">
+              <button type="button" id="rec-submit-btn" class="btn btn-primary btn-full">
+                <span>Generate Recommendations</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+            </div>
+
+            <!-- Seed Track Audio DNA Card -->
+            <div class="seed-preview-card" id="seed-preview-card" hidden>
+              <img id="seed-artwork" src="" alt="Seed track artwork" />
+              <div class="seed-info">
+                <span class="seed-kicker">Seed Track</span>
+                <h4 id="seed-title">—</h4>
+                <p id="seed-artist">—</p>
+                <div class="seed-tags">
+                  <span class="tag-pill" id="seed-lang">—</span>
+                  <span class="tag-pill" id="seed-mood">—</span>
+                </div>
+                <div class="dna-bars" id="seed-dna-bars"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Column -->
+          <div class="workbench-results">
+            <div class="results-header-inline">
+              <h3 id="rec-results-heading">Recommended Tracks</h3>
+              <span class="model-badge" id="rec-model-status">Model Ready</span>
+            </div>
+            <div class="rec-results-grid" id="rec-results-grid">
+              <div class="empty-state-box">
+                <p>Select a seed track and click <strong>Generate Recommendations</strong> to compute cosine similarity scores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. ABOUT SWARALAYA -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Architecture &amp; Methodology</span>
+          <h2 class="section-title">About SWARALAYA</h2>
+          <p class="section-subtitle">
+            From raw Spotify audio descriptors to a production-grade content-based Indian music intelligence platform.
+          </p>
+        </div>
+
+        <div class="about-masonry">
+          <article class="about-card accent-top-violet">
+            <span class="step-num">01</span>
+            <h3>Project Objective</h3>
+            <p>
+              SWARALAYA bridges regional Indian music discovery—spanning Hindi, Tamil, Telugu, and Malayalam—by analyzing
+              acoustic DNA rather than relying solely on editorial playlists or surface popularity.
+            </p>
+          </article>
+
+          <article class="about-card accent-top-coral">
+            <span class="step-num">02</span>
+            <h3>Dataset &amp; Preprocessing</h3>
+            <p>
+              Built on 18,952 unique Spotify tracks (6,350+ artists, 24 attributes). Preprocessing deduplicates track IDs,
+              validates essential metadata, and imputes the 6 rows with missing audio features using column medians.
+            </p>
+          </article>
+
+          <article class="about-card accent-top-orange">
+            <span class="step-num">03</span>
+            <h3>Exploratory Data Analysis</h3>
+            <p>
+              Statistical profiling across languages reveals distinct acoustic signatures—comparing mean energy,
+              danceability, acousticness, valence, and popularity distributions across regional industries.
+            </p>
+          </article>
+
+          <article class="about-card accent-top-lavender">
+            <span class="step-num">04</span>
+            <h3>Mood Classification</h3>
+            <p>
+              Tracks are classified into <strong>Happy</strong> (valence &ge; 0.65), <strong>Neutral</strong> (0.40 &le; valence &lt; 0.65),
+              and <strong>Sad</strong> (valence &lt; 0.40), alongside 4 Energy-Valence quadrant categories.
+            </p>
+          </article>
+
+          <article class="about-card accent-top-violet">
+            <span class="step-num">05</span>
+            <h3>Content-Based Recommendation</h3>
+            <p>
+              Nine audio features—danceability, energy, loudness, speechiness, acousticness, instrumentalness, liveness,
+              valence, and tempo—are standardized with <code>StandardScaler</code> so every dimension contributes fairly.
+            </p>
+          </article>
+
+          <article class="about-card accent-top-coral">
+            <span class="step-num">06</span>
+            <h3>KNN &amp; Cosine Similarity</h3>
+            <p>
+              A brute-force <code>NearestNeighbors(metric='cosine')</code> model retrieves nearest acoustic neighbors,
+              converting cosine distance to percentage similarity <code>(1 - distance) &times; 100</code> while deduplicating by title &amp; artist.
+            </p>
+          </article>
+        </div>
+
+        <div class="tech-stack-strip">
+          <span class="stack-label">Technology Stack</span>
+          <div class="stack-pills">
+            <span>Python FastAPI</span>
+            <span>Pandas</span>
+            <span>Scikit-learn</span>
+            <span>Joblib</span>
+            <span>HTML5</span>
+            <span>Modern CSS3</span>
+            <span>Vanilla JavaScript</span>
+            <span>Chart.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SWARALAYA</strong>
+        <span>Indian Music Trend &amp; Mood Analysis</span>
+      </div>
+      <p class="footer-note">Built on real Spotify audio data &amp; pre-trained cosine similarity model.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
