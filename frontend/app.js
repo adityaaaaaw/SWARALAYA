@@ -109,22 +109,64 @@ function getMoodClass(mood) {
   return 'mood-neutral';
 }
 
+const artCache = new Map();
+let scdnBlocked = false;
+
 function createFallbackArtSvg(title) {
-  const letter = escapeHtml((title || 'S').trim().charAt(0).toUpperCase());
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'>
-    <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='#7c3aed'/><stop offset='100%' stop-color='#ff6b5b'/>
-    </linearGradient></defs>
-    <rect width='120' height='120' rx='20' fill='url(#g)'/>
-    <text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#ffffff' font-family='sans-serif' font-size='44' font-weight='700'>${letter}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  const letter = (title || 'S').trim().charAt(0).toUpperCase().replace(/[^A-Z0-9]/, '♪');
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">` +
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0%" stop-color="#7c3aed"/><stop offset="55%" stop-color="#ec4899"/><stop offset="100%" stop-color="#ff8a3d"/>` +
+    `</linearGradient></defs>` +
+    `<rect width="120" height="120" rx="20" fill="url(#g)"/>` +
+    `<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="800">${letter}</text>` +
+    `</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+window.handleArtworkError = function handleArtworkError(img) {
+  const trackId = img.getAttribute('data-track-id') || '';
+  const title = img.getAttribute('data-track-title') || '';
+  const step = Number(img.getAttribute('data-art-step') || '0');
+
+  if (step === 0 && trackId) {
+    // Remember that direct Spotify CDN failed so later cards skip straight to /api/artwork
+    if (img.src && img.src.includes('i.scdn.co')) {
+      scdnBlocked = true;
+    }
+    const apiUrl = `${API_BASE}/api/artwork?track_id=${encodeURIComponent(trackId)}`;
+    artCache.set(trackId, apiUrl);
+    img.setAttribute('data-art-step', '1');
+    img.src = apiUrl;
+    return;
+  }
+
+  // Final guaranteed inline SVG cover (never shows broken image icon or alt text)
+  const fallback = createFallbackArtSvg(title);
+  img.onerror = null;
+  img.setAttribute('data-art-step', '2');
+  img.src = fallback;
+};
+
+function getInitialArtworkSrc(song) {
+  const trackId = song.track_id || '';
+  if (artCache.has(trackId)) {
+    return { src: artCache.get(trackId), step: 1 };
+  }
+  if (!scdnBlocked && song.artwork_url) {
+    return { src: song.artwork_url, step: 0 };
+  }
+  if (trackId) {
+    const apiUrl = `${API_BASE}/api/artwork?track_id=${encodeURIComponent(trackId)}`;
+    return { src: apiUrl, step: 1 };
+  }
+  return { src: createFallbackArtSvg(song.track_name), step: 2 };
 }
 
 function renderSongCard(song, options = {}) {
   const { dark = false, showSimilarity = false } = options;
-  const fallback = createFallbackArtSvg(song.track_name);
-  const artwork = song.artwork_url ? escapeHtml(song.artwork_url) : fallback;
+  const { src, step } = getInitialArtworkSrc(song);
   const pop = Math.max(0, Math.min(100, Number(song.popularity || 0)));
   const simScore = song.similarity_score !== undefined && song.similarity_score !== null
     ? Number(song.similarity_score).toFixed(1)
@@ -135,10 +177,15 @@ function renderSongCard(song, options = {}) {
       <div class="song-card-top">
         <img
           class="song-art"
-          src="${artwork}"
-          alt="${escapeHtml(song.track_name)} artwork"
+          src="${escapeHtml(src)}"
+          alt="${escapeHtml(song.track_name)}"
           loading="lazy"
-          onerror="this.onerror=null;this.src='${fallback}';"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          data-track-id="${escapeHtml(song.track_id)}"
+          data-track-title="${escapeHtml(song.track_name)}"
+          data-art-step="${step}"
+          onerror="window.handleArtworkError(this)"
         />
         <div class="song-meta">
           <h4 class="song-title" title="${escapeHtml(song.track_name)}">${escapeHtml(song.track_name)}</h4>
@@ -728,10 +775,14 @@ window.selectSongForRecommendation = async function selectSongForRecommendation(
 
 function renderSeedPreview(song) {
   const card = document.getElementById('seed-preview-card');
-  const fallback = createFallbackArtSvg(song.track_name);
+  const { src, step } = getInitialArtworkSrc(song);
   const art = document.getElementById('seed-artwork');
-  art.src = song.artwork_url || fallback;
-  art.onerror = () => { art.src = fallback; };
+  art.setAttribute('data-track-id', song.track_id || '');
+  art.setAttribute('data-track-title', song.track_name || '');
+  art.setAttribute('data-art-step', String(step));
+  art.setAttribute('referrerpolicy', 'no-referrer');
+  art.onerror = () => window.handleArtworkError(art);
+  art.src = src;
 
   document.getElementById('seed-title').textContent = song.track_name;
   document.getElementById('seed-artist').textContent = song.artist_name;

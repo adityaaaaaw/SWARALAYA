@@ -68,11 +68,34 @@ SWARALAYA/
 
 2. **Start the FastAPI server** (serves both the API and the frontend):
    ```bash
-   python -m uvicorn app:app --host 127.0.0.1 --port 8000
+   python app.py
    ```
+   *(Or `uvicorn app:app --host 0.0.0.0 --port 8000`)*
 
 3. **Open in browser**:
    Visit `http://127.0.0.1:8000`
+
+---
+
+## Deploying to Render (Single Web Service)
+
+SWARALAYA is configured to run as a single **Render Web Service** where FastAPI serves both `/api/*` endpoints and the static frontend (`/` and `/static/*`).
+
+1. **Push your repository to GitHub** (`https://github.com/adityaaaaaw/SWARALAYA`).
+2. In the **Render Dashboard**, click **New + → Web Service** and connect the `SWARALAYA` repository.
+3. Configure the service settings:
+   - **Runtime**: `Python 3`
+   - **Branch**: `main`
+   - **Build Command**:
+     ```bash
+     pip install -r requirements.txt
+     ```
+   - **Start Command**:
+     ```bash
+     uvicorn app:app --host 0.0.0.0 --port $PORT
+     ```
+   - **Health Check Path**: `/health`
+4. Click **Create Web Service**. Render will automatically inject the `PORT` environment variable, install dependencies from `requirements.txt`, load `final_dataset.csv` and `SWARALAYA_Recommendation_Model.pkl`, and serve the application at your `.onrender.com` URL.
 
 ---
 
@@ -80,6 +103,7 @@ SWARALAYA/
 
 | Endpoint | Description |
 | --- | --- |
+| `GET /health` | Service health check (status, dataset row count, model loaded state) |
 | `GET /api/overview` | Total songs, unique artists, languages, and mood categories |
 | `GET /api/languages` | Song counts and average popularity per language |
 | `GET /api/moods` | Counts for core moods and energy-valence mood categories |

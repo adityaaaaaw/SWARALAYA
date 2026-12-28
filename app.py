@@ -1,12 +1,16 @@
+import os
 from pathlib import Path
+import re
 from typing import Optional
+from urllib.parse import quote
 import warnings
 
 import joblib
 import numpy as np
 import pandas as pd
+import requests
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -113,6 +117,16 @@ def enrich_recommendations(rec_subset: pd.DataFrame) -> list[dict]:
 @app.get("/", include_in_schema=False)
 def serve_index():
     return FileResponse(str(FRONTEND_DIR / "index.html"))
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "SWARALAYA",
+        "dataset_rows": int(len(df)),
+        "model_loaded": music_model is not None and scaler is not None,
+    }
 
 
 @app.get("/api/overview")
@@ -307,6 +321,86 @@ def get_song_by_id(track_id: str):
     return serialize_song_row(matches.iloc[0])
 
 
+# In-memory artwork cache so each track is looked up at most once
+artwork_cache: dict[str, Optional[str]] = {}
+
+
+def _clean_search_term(title: str, artist: str) -> str:
+    clean_title = re.sub(r"\s*\(From.*?\)|\s*-\s*From.*$", "", title or "", flags=re.IGNORECASE).strip()
+    primary_artist = (artist or "").split(",")[0].strip()
+    return f"{clean_title} {primary_artist}".strip()
+
+
+def _fallback_cover_svg(title: str) -> Response:
+    letter = (title or "S").strip()[:1].upper()
+    if not letter.isalnum():
+        letter = "♪"
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">'
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#7c3aed"/>'
+        '<stop offset="55%" stop-color="#ec4899"/>'
+        '<stop offset="100%" stop-color="#ff8a3d"/>'
+        '</linearGradient></defs>'
+        '<rect width="300" height="300" rx="36" fill="url(#g)"/>'
+        '<circle cx="150" cy="150" r="88" fill="rgba(255,255,255,0.12)"/>'
+        '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" '
+        'fill="#ffffff" font-family="sans-serif" font-size="112" font-weight="800">'
+        f'{letter}</text></svg>'
+    )
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.get("/api/artwork")
+def get_song_artwork(track_id: str = Query(...)):
+    matches = df[df["track_id"] == track_id]
+    title = ""
+    artist = ""
+    if not matches.empty:
+        row = matches.iloc[0]
+        title = "" if pd.isna(row.get("track_name")) else str(row.get("track_name"))
+        artist = "" if pd.isna(row.get("artist_name")) else str(row.get("artist_name"))
+
+    if track_id in artwork_cache:
+        cached = artwork_cache[track_id]
+        if cached:
+            return RedirectResponse(
+                url=cached,
+                status_code=302,
+                headers={"Cache-Control": "public, max-age=86400"},
+            )
+        return _fallback_cover_svg(title)
+
+    query = _clean_search_term(title, artist)
+    resolved: Optional[str] = None
+    if query:
+        try:
+            resp = requests.get(
+                "https://itunes.apple.com/search",
+                params={"term": query, "entity": "song", "limit": 1, "country": "IN"},
+                timeout=4,
+            )
+            if resp.status_code == 200:
+                results = resp.json().get("results") or []
+                if results and results[0].get("artworkUrl100"):
+                    resolved = results[0]["artworkUrl100"].replace("100x100bb.jpg", "300x300bb.jpg")
+        except Exception:
+            resolved = None
+
+    artwork_cache[track_id] = resolved
+    if resolved:
+        return RedirectResponse(
+            url=resolved,
+            status_code=302,
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    return _fallback_cover_svg(title)
+
+
 @app.get("/api/recommend")
 def recommend_tracks(
     track_id: Optional[str] = Query(default=None),
@@ -383,3 +477,10 @@ def recommend_tracks(
         "seed_track": serialize_song_row(seed_meta_row),
         "recommendations": enrich_recommendations(results),
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("app:app", host="0.0.0.0", port=port)
